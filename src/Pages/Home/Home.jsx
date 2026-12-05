@@ -73,7 +73,7 @@ function Home() {
       return;
     }
 
-    navigate(`/menu/${encodeURIComponent(category.toLowerCase())}`);
+    navigate(`/menu/${encodeURIComponent(category)}`);
   };
 
   return (
