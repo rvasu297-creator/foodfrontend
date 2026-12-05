@@ -26,7 +26,7 @@ function Menu() {
 
       try {
         const response = await fetch(
-          `http://127.0.0.1:8000/api/foods/?category=${encodeURIComponent(category)}`
+         `https://foodbackend-893i.onrender.com/api/foods/?category=${encodeURIComponent(category)}`
         );
 
         if (!response.ok) {

@@ -50,7 +50,7 @@ function Home() {
 
   const handleLogin = (role) => {
     if (role === "admin") {
-      window.location.href = "http://127.0.0.1:8000/dashboard/";
+      window.location.href = "https://foodbackend-893i.onrender.com";
       return;
     }
 

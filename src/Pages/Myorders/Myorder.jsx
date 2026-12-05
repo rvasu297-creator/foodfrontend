@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { useCart } from "../../Context/CartContext";
 import "./Myorder.css";
 
-const API_URL = "http://127.0.0.1:8000/api";
+const API_URL = "https://foodbackend-893i.onrender.com";
 
 function MyOrder() {
   const navigate = useNavigate();

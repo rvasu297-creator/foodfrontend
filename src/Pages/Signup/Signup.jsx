@@ -28,7 +28,7 @@ function Signup({ onSwitch, onSignup }) {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/signup/",
+        "https://foodbackend-893i.onrender.com",
         {
           method: "POST",
           headers: {
