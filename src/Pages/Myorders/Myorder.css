@@ -1,0 +1,147 @@
+
+.my-order-page {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+}
+
+.my-order-container {
+  width: 100%;
+  max-width: 800px;
+  padding: 40px 25px;
+}
+
+.my-order-container h2 {
+  font-size: 28px;
+  color: #694380;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.my-order-empty {
+  text-align: center;
+  padding: 20px;
+}
+
+.my-order-icon {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: #f3e8ff;
+  color: #694380;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+}
+
+.my-order-container p {
+  color: #777;
+  font-size: 16px;
+  margin-bottom: 25px;
+}
+
+.my-order-container button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  background: #694380;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.my-order-container button:hover {
+  background: #543367;
+  transform: translateY(-2px);
+}
+
+.my-order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.my-order-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px;
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.my-order-image {
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.my-order-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.my-order-info {
+  flex: 1;
+}
+
+.my-order-info h3 {
+  color: #333;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.my-order-info p {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.my-order-info h4 {
+  color: #694380;
+  font-size: 17px;
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .my-order-container {
+    padding: 25px 10px;
+  }
+
+  .my-order-container h2 {
+    font-size: 24px;
+  }
+
+  .my-order-card {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .my-order-image {
+    width: 80px;
+    height: 80px;
+  }
+
+  .my-order-info h3 {
+    font-size: 16px;
+  }
+
+  .my-order-info p {
+    font-size: 13px;
+  }
+
+  .my-order-info h4 {
+    font-size: 15px;
+  }
+}

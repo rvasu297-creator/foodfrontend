@@ -1,0 +1,284 @@
+.contact-page {
+  background: #f5f1e9;
+  padding-bottom: 0;
+}
+
+/* Contact Banner */
+
+.contact-banner {
+  min-height: 250px;
+  background: linear-gradient(
+    rgba(0, 0, 0, 0.75),
+    rgba(0, 0, 0, 0.75)
+  ),
+  url("/contact-food.png");
+
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.contact-banner-content h1 {
+  color: white;
+  font-size: 42px;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.contact-banner-content p {
+  color: #ffeb55;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.contact-banner-content p span {
+  margin: 0 8px;
+}
+
+/* Contact Cards */
+
+.contact-info-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 0 30px;
+}
+
+.contact-info-card {
+  background: white;
+  padding: 35px 20px;
+  border-radius: 12px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.contact-info-card:hover {
+  transform: translateY(-5px);
+}
+
+.contact-info-card > svg {
+  font-size: 35px;
+  color: #694380;
+  margin-bottom: 15px;
+}
+
+.contact-info-card h3 {
+  font-size: 17px;
+  color: #333;
+  margin-bottom: 12px;
+}
+
+.contact-info-card p {
+  font-size: 14px;
+  color: #777;
+}
+
+.contact-green {
+  background: #694380;
+}
+
+.contact-green > svg,
+.contact-green h3,
+.contact-green p {
+  color: white;
+}
+
+/* Main Contact */
+
+.contact-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 30px 80px;
+}
+
+.contact-map-section h2,
+.contact-form-section h2 {
+  font-size: 28px;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.contact-map-section > p,
+.contact-form-section > p {
+  font-size: 14px;
+  color: #777;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.contact-map {
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.contact-map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Contact Form */
+
+.contact-form-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.contact-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #c9c3b8;
+  padding: 12px 5px;
+}
+
+.contact-input svg {
+  color: #694380;
+  font-size: 18px;
+}
+
+.contact-input input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #333;
+}
+
+.contact-form-section textarea {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #c9c3b8;
+  outline: none;
+  background: transparent;
+  padding: 15px 5px;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.contact-form-section button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  width: fit-content;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 8px;
+  background: #694380;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-form-section button:hover {
+  background: #543267;
+  transform: translateY(-2px);
+}
+
+/* Delivery Banner */
+
+.contact-delivery-banner {
+  background: #694380;
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px 8%;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.delivery-banner-text > span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffeb55;
+  letter-spacing: 1px;
+}
+
+.delivery-banner-text h2 {
+  color: white;
+  font-size: 38px;
+  line-height: 1.4;
+  margin-top: 15px;
+}
+
+.delivery-banner-text h2 span {
+  color: #ffeb55;
+}
+
+.delivery-banner-image {
+  width: 300px;
+  height: 230px;
+}
+
+.delivery-banner-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .contact-main {
+    gap: 35px;
+  }
+
+  .contact-info-cards {
+    gap: 15px;
+  }
+
+  .delivery-banner-text h2 {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-info-cards {
+    grid-template-columns: 1fr;
+    margin: 35px auto;
+  }
+
+  .contact-main {
+    grid-template-columns: 1fr;
+    padding-bottom: 50px;
+  }
+
+  .contact-banner {
+    min-height: 200px;
+  }
+
+  .contact-banner-content h1 {
+    font-size: 32px;
+  }
+
+  .contact-delivery-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 35px 5%;
+  }
+
+  .delivery-banner-text h2 {
+    font-size: 28px;
+  }
+
+  .delivery-banner-image {
+    width: 250px;
+    height: 200px;
+  }
+}
