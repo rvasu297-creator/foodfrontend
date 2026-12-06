@@ -35,7 +35,7 @@ function Login({ onLogin, onSwitch }) {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
-        },
+        }, 
         body: JSON.stringify({
           email: email,
           password: password

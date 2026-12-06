@@ -1,16 +1,22 @@
+
 import "./Navbar.css";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useCart } from "../../Context/CartContext";
+import { useState } from "react";
 
 import {
   FiSearch,
   FiHeart,
   FiShoppingCart,
+  FiMenu,
+  FiX,
 } from "react-icons/fi";
 
 function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
+
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const {
     setCartOpen,
@@ -25,7 +31,13 @@ function Navbar() {
 
   const favouriteCount = favourites.length;
 
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
+
   const handleLogout = () => {
+    closeMenu();
+
     localStorage.removeItem("accessToken");
     localStorage.removeItem("refreshToken");
     localStorage.removeItem("role");
@@ -43,6 +55,8 @@ function Navbar() {
   };
 
   const goToSection = (section) => {
+    closeMenu();
+
     if (location.pathname !== "/") {
       navigate("/");
 
@@ -60,20 +74,26 @@ function Navbar() {
 
   return (
     <nav className="navbar">
+
       <div
         className="nav-logo"
-        onClick={() => navigate("/")}
+        onClick={() => {
+          closeMenu();
+          navigate("/");
+        }}
       >
         <span className="logo-icon">🍴</span>
         <span>FoodieHub</span>
       </div>
 
-      <ul className="nav-links">
+      <ul className={`nav-links ${menuOpen ? "active" : ""}`}>
+
         <li>
           <a
             href="/"
             onClick={(e) => {
               e.preventDefault();
+              closeMenu();
               navigate("/");
             }}
           >
@@ -119,28 +139,37 @@ function Navbar() {
 
         <li>
           <a
-           href="/my-orders"
-          onClick={(e) => {
-          e.preventDefault();
-          navigate("/my-orders");
-           }}
+            href="/myorder"
+            onClick={(e) => {
+              e.preventDefault();
+              closeMenu();
+              navigate("/myorder");
+            }}
           >
-          My Orders
-        </a>
-       </li>
+            My Orders
+          </a>
+        </li>
+
       </ul>
 
       <div className="nav-icons">
+
         <button
           aria-label="Search"
-          onClick={() => navigate("/search")}
+          onClick={() => {
+            closeMenu();
+            navigate("/search");
+          }}
         >
           <FiSearch />
         </button>
 
         <button
           aria-label="Favourites"
-          onClick={() => navigate("/favourites")}
+          onClick={() => {
+            closeMenu();
+            navigate("/favourites");
+          }}
         >
           <FiHeart />
 
@@ -154,7 +183,10 @@ function Navbar() {
         <button
           className="cart-icon"
           aria-label="Cart"
-          onClick={() => setCartOpen(true)}
+          onClick={() => {
+            closeMenu();
+            setCartOpen(true);
+          }}
         >
           <FiShoppingCart />
 
@@ -173,7 +205,18 @@ function Navbar() {
             Logout
           </button>
         )}
+
+        <button
+          className="menu-toggle"
+          aria-label="Toggle menu"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? <FiX /> : <FiMenu />}
+        </button>
+
       </div>
+
     </nav>
   );
 }
