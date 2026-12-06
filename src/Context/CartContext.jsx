@@ -9,7 +9,7 @@ import {
 
 const CartContext = createContext();
 
-const API_URL = "https://foodbackend-893i.onrender.com";
+const API_URL = "https://foodbackend-893i.onrender.com/api";
 
 export function CartProvider({ children }) {
   const [cart, setCart] = useState([]);

@@ -27,8 +27,8 @@ function Login({ onLogin, onSwitch }) {
 
     const loginURL =
       role === "admin"
-        ? "https://foodbackend-893i.onrender.com"
-        : "https://foodbackend-893i.onrender.com";
+        ? "https://foodbackend-893i.onrender.com/api/admin-login/"
+        : "https://foodbackend-893i.onrender.com/api/user-login/";
 
     try {
       const response = await fetch(loginURL, {

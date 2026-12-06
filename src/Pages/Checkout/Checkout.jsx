@@ -10,7 +10,7 @@ import {
 import Payment from "../../Pages/Payment/Payment";
 import "./Checkout.css";
 
-const API_URL = "https://foodbackend-893i.onrender.com";
+const API_URL = "https://foodbackend-893i.onrender.com/api";
 
 function Checkout() {
   const { cart, clearCart, authorizedRequest } = useCart();
