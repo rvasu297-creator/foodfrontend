@@ -13,10 +13,16 @@ function MyOrder() {
 
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
+    let isMounted = true;
+
     const fetchOrders = async () => {
       try {
+        setLoading(true);
+        setError("");
+
         const response = await authorizedRequest(
           `${API_URL}/my-orders/`,
           {
@@ -25,33 +31,47 @@ function MyOrder() {
         );
 
         if (!response) {
-          setOrders([]);
-          return;
+          throw new Error("Please login to view your orders.");
         }
 
         const data = await response.json();
 
         if (!response.ok) {
           throw new Error(
-            data.message || "Unable to fetch orders"
+            data.detail ||
+            data.message ||
+            "Unable to fetch orders"
           );
         }
 
-        setOrders(Array.isArray(data) ? data : []);
+        if (isMounted) {
+          setOrders(Array.isArray(data) ? data : []);
+        }
 
       } catch (error) {
         console.error("My Orders Error:", error);
-        setOrders([]);
+
+        if (isMounted) {
+          setError(error.message);
+          setOrders([]);
+        }
+
       } finally {
-        setLoading(false);
+        if (isMounted) {
+          setLoading(false);
+        }
       }
     };
 
     fetchOrders();
+
+    return () => {
+      isMounted = false;
+    };
   }, [authorizedRequest]);
 
-  const hasOrders = orders.some(
-    (order) => order.items && order.items.length > 0
+  const orderItems = orders.flatMap((order) =>
+    Array.isArray(order.items) ? order.items : []
   );
 
   return (
@@ -62,7 +82,19 @@ function MyOrder() {
 
         {loading ? (
           <p>Loading orders...</p>
-        ) : !hasOrders ? (
+        ) : error ? (
+          <div className="my-order-empty">
+            <div className="my-order-icon">
+              <FiPackage />
+            </div>
+
+            <p>{error}</p>
+
+            <button onClick={() => navigate("/")}>
+              Go Home
+            </button>
+          </div>
+        ) : orderItems.length === 0 ? (
           <div className="my-order-empty">
             <div className="my-order-icon">
               <FiPackage />
@@ -76,31 +108,40 @@ function MyOrder() {
           </div>
         ) : (
           <div className="my-order-list">
-            {orders.map((order) => (
-              order.items.map((item) => (
-                <div
-                  className="my-order-card"
-                  key={item.id}
-                >
-                  <div className="my-order-image">
-                    <img
-                      src={item.food_image}
-                      alt={item.food_name}
-                    />
-                  </div>
 
-                  <div className="my-order-info">
-                    <h3>{item.food_name}</h3>
-
-                    <p>Quantity: {item.quantity}</p>
-
-                    <h4>
-                      ₹{Number(item.price) * item.quantity}
-                    </h4>
-                  </div>
+            {orderItems.map((item, index) => (
+              <div
+                className="my-order-card"
+                key={item.id || index}
+              >
+                <div className="my-order-image">
+                  <img
+                    src={item.food_image}
+                    alt={item.food_name || "Food"}
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                    }}
+                  />
                 </div>
-              ))
+
+                <div className="my-order-info">
+                  <h3>{item.food_name}</h3>
+
+                  <p>
+                    Quantity: {item.quantity}
+                  </p>
+
+                  <h4>
+                    ₹
+                    {(
+                      Number(item.price) *
+                      Number(item.quantity)
+                    ).toFixed(2)}
+                  </h4>
+                </div>
+              </div>
             ))}
+
           </div>
         )}
 

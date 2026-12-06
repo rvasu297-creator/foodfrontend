@@ -21,7 +21,7 @@ function App() {
           <Route path="/menu/:category" element={<Menu />} />
           <Route path="/search" element={<Search />} />
           <Route path="/checkout" element={<Checkout />} />
-          <Route path="/my-orders" element={<Myorder />} />
+          <Route path="/myorder" element={<Myorder />} />
           <Route path="/favourites" element={<Favourites />} />
         </Routes>
 
